@@ -1,0 +1,142 @@
+How to create a react project:
+1.download and install node 
+2.open the terminal in the vs code ,node --version
+npm create vite@latest
+enter the project name
+select the framework
+select the variant
+cd project name
+npm install
+npm run dev
+--------------------------------------------------------------------------------------------------
+2.what is the component in react?
+component is the building block of the project
+every project is having more than one component
+eg: loginpage,user,admin.
+component code is mutable.
+----------------------------------------------------------------------------------------------------
+Right click on src folder , create a new folder the name of the folder is components.
+right click on components folder , create a new file, the name of the file is First.jsx
+components are two types : 1.functional component   2.class component
+-----------------------------------------------------------------------------------------------------
+what if React-HOOK:
+Hooks are used to know the state and behaviour of the component:
+Hooks are used to store the component data
+ex:
+Usestate
+UseEffect
+Userefernce
+UseCallBack
+-----------------------------------------------------------------------------------------------------
+import React, { useState,useEffect } from 'react'
+
+const Fourth = () => {
+    const[x,setX]=useState(100);
+  return (
+    <div>
+      <p>{x}</p>
+    </div>
+  )
+}
+
+export default Fourth
+-----------------------------------------------------------------------------------------------------
+Hooks with array:
+import React, { useState,useEffect } from 'react'
+
+const Array = () => {
+    const[arr,SetArr]=useState([10,20,30,40,50]);
+  return (
+    <div>
+      {
+        arr.map((element,index)=>{
+            return(<p>{element}</p>)
+       })
+      }
+    </div>
+  )
+}
+
+export default Array
+----------------------------------------------------------------------------------------------------
+what is props drilling?
+exchange the information between the child components
+import React from 'react'
+import child1 from './child1'
+
+const parent = () => {
+  return (
+    <div>
+      <child1 key1 = "amma" key2 = "6620"/>
+    </div>
+  )
+}
+
+export default parent
+
+import React from 'react'
+import child2 from './child2'
+
+const child1 = (props) => {
+  return (
+    <div>
+      <child2 {...props}/>
+    </div>
+  )
+}
+
+export default child1 
+
+import React from 'react'
+
+const child2 = (props) => {
+  return (
+    <div>
+      <h1>{props.key1}</h1>
+      <h2>{props.key2}</h2>
+    </div>
+  )
+}
+
+export default child2
+-----------------------------------------------------------------------------------------------------
+BOOK STRAP IN REACT?
+a platform used to get the Readymade front end code 
+How to work with bookstrap?
+we have 2 ways install bookstrap into the project:
+1.npm install bookstrap
+2.import the CDNS of cssa nd js in to index.html
+-------------------------------------------------------------------------------------------------------
+-> what is routing in react?
+navigate from one component to another component without refreshing the page is called routing. 
+to implement routing we are using the command npm install react-router-dom.
+In a react routing there are various predefined components are there the first component is <router>/router
+2. <routes>
+3. Browser Router is used to encapusulate the routes component 
+4. Link component - it is used to create the link to the component.
+5. Every route is having two predefined functions 1. path, 2. element
+6. Browser Router you must use only in Main.jsx
+----------------------------------------------------------------------------------------
+what is routing in react?
+1. install react router domnpm install react-router-dom
+or
+npm install react-router-dom@6
+Definition : Navigating from one component to another Component is routing
+predefined components used to perform the Routing in React
+----------------------------------------------------------------------------------------
+<Router></Router>.immutableRouteKeys:used to create a route to the component
+Router is having 2 functions:
+1.path :/homepage and /aboutpage
+2.Element.:<Homepage></Homepage>
+
+<Routes></Routes>:Encapsulating the group of Route.:
+<Link></Link>:.To create a link to the component:
+
+<BrowserRouter></BrowserRouter>
+used to encapsulate the main component:
+<Outlet></Outlet>:used to maintain leavel of Routing:
+1.create 3 components
+kids
+fashion
+Electronics
+after that create another component the name of 

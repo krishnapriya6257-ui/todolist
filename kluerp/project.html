@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Educational ERP System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #12545f;
+            margin-bottom: 5px;
+        }
+
+        .login-logo span {
+            color: #4ecdc4;
+        }
+
+        .login-logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .login-form input, .login-form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .login-form input:focus, .login-form select:focus {
+            outline: none;
+            border-color: #12545f;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: #12545f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #0a4a5a;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-footer a {
+            color: #12545f;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .forgot-password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .erp-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: #12545f;
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4ecdc4;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4ecdc4;
+            margin-bottom: 10px;
+            background: #ddd;
+        }
+
+        .user-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .user-role {
+            font-size: 14px;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 4px solid #4ecdc4;
+        }
+
+        .menu-item i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f0f8ff;
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 300px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            width: 100%;
+            outline: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-btn, .messages-btn {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef476f;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-title {
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .widget {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .widget:hover {
+            transform: translateY(-5px);
+        }
+
+        .widget-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+            background: #f0f8ff;
+            color: #12545f;
+        }
+
+        .widget-info h3 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .widget-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            color: #12545f;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .info-value {
+            color: #666;
+        }
+
+        .residence-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge-dayscholar {
+            background-color: #f7e6e6;
+            color: #12545f;
+        }
+
+        .badge-hosteller {
+            background-color: #e6e6f7;
+            color: #7209b7;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background-color: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .timetable th, .timetable td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .timetable th {
+            background-color: #12545f;
+            color: white;
+            font-weight: bold;
+        }
+
+        .timetable td {
+            background-color: white;
+        }
+
+        .time-slot {
+            background-color: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .course-cell {
+            background-color: #e6f7ff;
+            border-radius: 4px;
+        }
+
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .grades-table th, .grades-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .grades-table th {
+            background-color: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .grades-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .grade-A { color: #06d6a0; font-weight: bold; }
+        .grade-B { color: #28a745; font-weight: bold; }
+        .grade-C { color: #ffd166; font-weight: bold; }
+        .grade-D { color: #fd7e14; font-weight: bold; }
+        .grade-F { color: #ef476f; font-weight: bold; }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #12545f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0a4a5a;
+        }
+
+        .btn-success {
+            background-color: #06d6a0;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #ef476f;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #12545f;
+        }
+
+        .activity-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-header {
+            padding: 15px;
+            background: #12545f;
+            color: white;
+        }
+
+        .activity-body {
+            padding: 15px;
+        }
+
+        .activity-footer {
+            padding: 15px;
+            background: #f0f8ff;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .attendance-table th, .attendance-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .attendance-table th {
+            background-color: #f0f8ff;
+            font-weight: bold;
+        }
+
+        .attendance-present {
+            background-color: #e6ffe6;
+            color: #06d6a0;
+        }
+
+        .attendance-absent {
+            background-color: #ffe6e6;
+            color: #ef476f;
+        }
+
+        .attendance-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .attendance-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .present-btn {
+            background-color: #06d6a0;
+            color: white;
+        }
+
+        .absent-btn {
+            background-color: #ef476f;
+            color: white;
+        }
+
+        .teaching-schedule {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .teaching-schedule th, .teaching-schedule td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .teaching-schedule th {
+            background-color: #f0f8ff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 992px) {
+            .erp-container {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .student-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .search-bar {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .widgets {
+                grid-template-columns: 1fr;
+            }
+
+            .timetable {
+                font-size: 14px;
+            }
+
+            .timetable th, .timetable td {
+                padding: 8px 5px;
+            }
+
+            .activity-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="login-page">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>Edu<span>Manage</span></h1>
+                <p>Educational ERP System</p>
+            </div>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="user-type">Select User Type</label>
+                    <select id="user-type" class="form-control">
+                        <option value="">-- Select User Type --</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div class="login-footer">
+                <p>Forgot your password? <a href="#" id="forgot-password-link">Click here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="forgot-password-modal" id="forgot-password-modal">
+        <div class="forgot-password-content">
+            <h2>Reset Password</h2>
+            <form id="forgot-password-form">
+                <div class="form-group">
+                    <label for="reset-user-type">User Type</label>
+                    <select id="reset-user-type" class="form-control" required>
+                        <option value="">-- Select User Type --</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reset-username">Username (Full Name)</label>
+                    <input type="text" id="reset-username" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" class="form-control" placeholder="Enter new password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" class="form-control" placeholder="Confirm new password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Reset Password</button>
+                <button type="button" class="btn btn-danger" id="cancel-reset">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ERP System -->
+    <div class="erp-container" id="erp-system">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>Edu<span>Manage</span></h1>
+            </div>
+
+            <div class="user-profile">
+                <img src="" alt="User" class="user-avatar" id="user-avatar">
+                <h3 class="user-name" id="current-user-name">User Name</h3>
+                <div class="user-role" id="current-user-role">Role</div>
+            </div>
+
+            <div class="menu" id="sidebar-menu">
+                <!-- Menu items will be added by JavaScript -->
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <div class="header-actions">
+                    <div class="notification-btn" id="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="messages-btn" id="messages-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">5</span>
+                    </div>
+                    <div class="user-menu">
+                        <img src="" alt="User" width="40" height="40" style="border-radius: 50%;" id="header-avatar">
+                    </div>
+                    <button class="btn btn-danger" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <h2 class="dashboard-title" id="dashboard-title">Dashboard</h2>
+
+                <div class="widgets" id="dashboard-widgets">
+                    <!-- Widgets will be added by JavaScript -->
+                </div>
+
+                <div id="dashboard-content">
+                    <!-- Dashboard content will be added by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Other content sections -->
+            <div id="personal-info" class="content-section">
+                <h2 class="section-title">Personal Information</h2>
+                <div class="info-card">
+                    <h3>Personal Details</h3>
+                    <div class="info-item">
+                        <span class="info-label">Student ID:</span>
+                        <span class="info-value" id="student-id">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Full Name:</span>
+                        <span class="info-value" id="student-name">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Grade/Class:</span>
+                        <span class="info-value" id="student-class">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Residence Status:</span>
+                        <span class="info-value">
+                            <span class="residence-badge" id="student-residence-badge">-</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="courses" class="content-section">
+                <h2 class="section-title">My Courses</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Instructor</th>
+                            <th>Credits</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courses-table-body">
+                        <!-- Courses will be added by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="activities" class="content-section">
+                <h2 class="section-title">Clubs & Activities</h2>
+                <div class="activity-cards">
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <h3>Debate Club</h3>
+                        </div>
+                        <div class="activity-body">
+                            <p>Meetings every Friday at 4 PM in Room 101.</p>
+                        </div>
+                        <div class="activity-footer">
+                            <span>Coordinator: Ms. Smith</span>
+                            <button class="btn btn-primary">Join</button>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <h3>Science Club</h3>
+                        </div>
+                        <div class="activity-body">
+                            <p>Science fair preparation every Wednesday at 3 PM in Lab 2.</p>
+                        </div>
+                        <div class="activity-footer">
+                            <span>Coordinator: Dr. Johnson</span>
+                            <button class="btn btn-primary">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="exams" class="content-section">
+                <h2 class="section-title">Examination</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Room</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Midterm Math</td>
+                            <td>2023-10-15</td>
+                            <td>10:00 AM</td>
+                            <td>Room 201</td>
+                        </tr>
+                        <tr>
+                            <td>Final Physics</td>
+                            <td>2023-11-20</td>
+                            <td>2:00 PM</td>
+                            <td>Room 203</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="feedback" class="content-section">
+                <h2 class="section-title">Faculty Feedback</h2>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="feedback-faculty">Faculty Member</label>
+                        <select id="feedback-faculty" class="form-control">
+                            <option value="">-- Select Faculty --</option>
+                            <option value="Dr. Krishna Rao">Dr. Krishna Rao</option>
+                            <option value="Prof. Priya Naidu">Prof. Priya Naidu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-rating">Rating (1-5)</label>
+                        <select id="feedback-rating" class="form-control">
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-comments">Comments</label>
+                        <textarea id="feedback-comments" class="form-control" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+            </div>
+
+            <div id="payments" class="content-section">
+                <h2 class="section-title">Fee Payments</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tuition Fee</td>
+                            <td>$5000</td>
+                            <td>2023-09-30</td>
+                            <td><span style="color: #06d6a0; font-weight: bold;">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td>Hostel Fee</td>
+                            <td>$2000</td>
+                            <td>2023-10-15</td>
+                            <td><span style="color: #ef476f; font-weight: bold;">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="hostel" class="content-section">
+                <h2 class="section-title">Hostel Information</h2>
+                <div class="info-card">
+                    <h3>Hostel Details</h3>
+                    <div class="info-item">
+                        <span class="info-label">Hostel Name:</span>
+                        <span class="info-value">Girls Hostel A</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Room Number:</span>
+                        <span class="info-value">105</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Room Type:</span>
+                        <span class="info-value">Double Sharing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="library" class="content-section">
+                <h2 class="section-title">Library</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Author</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics Textbook</td>
+                            <td>Dr. Smith</td>
+                            <td>2023-09-01</td>
+                            <td>2023-09-20</td>
+                        </tr>
+                        <tr>
+                            <td>Physics Guide</td>
+                            <td>Prof. Johnson</td>
+                            <td>2023-09-10</td>
+                            <td>2023-09-30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="timetable" class="content-section">
+                <h2 class="section-title">Class Timetable</h2>
+                <table class="timetable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-slot">8:00 - 9:00</td>
+                            <td class="course-cell">Mathematics</td>
+                            <td class="course-cell">Physics</td>
+                            <td class="course-cell">English</td>
+                            <td class="course-cell">Mathematics</td>
+                            <td class="course-cell">Physics</td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">9:00 - 10:00</td>
+                            <td class="course-cell">Physics</td>
+                            <td class="course-cell">Mathematics</td>
+                            <td class="course-cell">Physics</td>
+                            <td class="course-cell">English</td>
+                            <td class="course-cell">Mathematics</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="results" class="content-section">
+                <h2 class="section-title">Academic Results</h2>
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Credits</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>4</td>
+                            <td class="grade-A">A</td>
+                        </tr>
+                        <tr>
+                            <td>Physics</td>
+                            <td>4</td>
+                            <td class="grade-B">B+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="faculty-dashboard" class="content-section">
+                <h2 class="section-title">Faculty Dashboard</h2>
+                <div class="info-card">
+                    <h3>Welcome, <span id="faculty-name">Faculty Name</span></h3>
+                    <p>Manage your courses, view student progress, and more.</p>
+                </div>
+            </div>
+
+            <div id="attendance-management" class="content-section">
+                <h2 class="section-title">Attendance Management</h2>
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Class</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pooja Reddy</td>
+                            <td>11-B</td>
+                            <td>2023-09-20</td>
+                            <td class="attendance-present">Present</td>
+                            <td class="attendance-actions">
+                                <button class="attendance-btn present-btn">Present</button>
+                                <button class="attendance-btn absent-btn">Absent</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Lasya Sharma</td>
+                            <td>10-A</td>
+                            <td>2023-09-20</td>
+                            <td class="attendance-absent">Absent</td>
+                            <td class="attendance-actions">
+                                <button class="attendance-btn present-btn">Present</button>
+                                <button class="attendance-btn absent-btn">Absent</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="grading-system" class="content-section">
+                <h2 class="section-title">Grading System</h2>
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Grade</th>
+                            <th>Range</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="grade-A">A</td>
+                            <td>90-100%</td>
+                            <td>Excellent</td>
+                        </tr>
+                        <tr>
+                            <td class="grade-B">B</td>
+                            <td>80-89%</td>
+                            <td>Very Good</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="student-erp" class="content-section">
+                <h2 class="section-title">Student ERP Access</h2>
+                <div class="info-card">
+                    <h3>Student Records</h3>
+                    <p>View and manage student records, attendance, and grades.</p>
+                </div>
+            </div>
+
+            <div id="teaching-schedule" class="content-section">
+                <h2 class="section-title">Teaching Schedule</h2>
+                <table class="teaching-schedule">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Class</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Room</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>11-B</td>
+                            <td>Monday</td>
+                            <td>8:00 - 9:00 AM</td>
+                            <td>Room 204</td>
+                        </tr>
+                        <tr>
+                            <td>Physics</td>
+                            <td>10-A</td>
+                            <td>Tuesday</td>
+                            <td>9:00 - 10:00 AM</td>
+                            <td>Lab 3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="employee-dashboard" class="content-section">
+                <h2 class="section-title">Employee Dashboard</h2>
+                <div class="info-card">
+                    <h3>Welcome, <span id="employee-name">Employee Name</span></h3>
+                    <p>Manage administrative tasks, student records, and more.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default password for all users
+        const DEFAULT_PASSWORD = "edu123";
+
+        // Users with Telugu names
+        let users = {
+            student: [
+                {
+                    id: "S001",
+                    username: "Pooja Reddy",
+                    password: DEFAULT_PASSWORD,
+                    name: "Pooja Reddy",
+                    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&w=80&h=80&fit=crop&crop=face",
+                    role: "Student - Grade 11-B",
+                    residence: "dayscholar",
+                    courses: [
+                        { code: "MATH101", name: "Mathematics", instructor: "Dr. Krishna Rao", credits: 4, grade: "A" },
+                        { code: "PHY102", name: "Physics", instructor: "Prof. Priya Naidu", credits: 4, grade: "B+" },
+                        { code: "ENG103", name: "English Literature", instructor: "Dr. Rajesh Gupta", credits: 3, grade: "A-" }
+                    ]
+                },
+                {
+                    id: "S002",
+                    username: "Lasya Sharma",
+                    password: DEFAULT_PASSWORD,
+                    name: "Lasya Sharma",
+                    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&w=80&h=80&fit=crop&crop=face",
+                    role: "Student - Grade 10-A",
+                    residence: "hosteller",
+                    courses: [
+                        { code: "MATH101", name: "Mathematics", instructor: "Dr. Krishna Rao", credits: 4, grade: "A" },
+                        { code: "PHY102", name: "Physics", instructor: "Prof. Priya Naidu", credits: 4, grade: "B+" }
+                    ]
+                },
+                {
+                    id: "S003",
+                    username: "Sahasra Kumar",
+                    password: DEFAULT_PASSWORD,
+                    name: "Sahasra Kumar",
+                    avatar: "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&w=80&h=80&fit=crop&crop=face",
+                    role: "Student - Grade 12-A",
+                    residence: "dayscholar",
+                    courses: [
+                        { code: "MATH101", name: "Mathematics", instructor: "Dr. Krishna Rao", credits: 4, grade: "A" },
+                        { code: "CS104", name: "Computer Science", instructor: "Prof. Alan Turing", credits: 4, grade: "A" }
+                    ]
+                }
+            ],
+            faculty: [
+                {
+                    id: "F001",
+                    username: "Dr. Krishna Rao",
+                    password: DEFAULT_PASSWORD,
+                    name: "Dr. Krishna Rao",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=80&h=80&fit=crop&crop=face",
+                    role: "Professor - Mathematics",
+                    department: "Mathematics"
+                },
+                {
+                    id: "F002",
+                    username: "Prof. Priya Naidu",
+                    password: DEFAULT_PASSWORD,
+                    name: "Prof. Priya Naidu",
+                    avatar: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&w=80&h=80&fit=crop&crop=face",
+                    role: "Professor - Physics",
+                    department: "Physics"
+                }
+            ],
+            employee: [
+                {
+                    id: "E001",
+                    username: "Anjali Patel",
+                    password: DEFAULT_PASSWORD,
+                    name: "Anjali Patel",
+                    avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&w=80&h=80&fit=crop&crop=face",
+                    role: "Administrative Staff",
+                    department: "Administration"
+                }
+            ]
+        };
+
+        // Menu items
+        const menuItems = {
+            student: [
+                { id: "dashboard", icon: "fas fa-home", text: "Dashboard" },
+                { id: "personal-info", icon: "fas fa-user", text: "Personal Info" },
+                { id: "courses", icon: "fas fa-book", text: "My Courses" },
+                { id: "activities", icon: "fas fa-users", text: "Clubs & Activities" },
+                { id: "exams", icon: "fas fa-file-alt", text: "Examination" },
+                { id: "feedback", icon: "fas fa-comment", text: "Faculty Feedback" },
+                { id: "payments", icon: "fas fa-credit-card", text: "Fee Payments" },
+                { id: "hostel", icon: "fas fa-building", text: "Hostel Information" },
+                { id: "library", icon: "fas fa-book-open", text: "Library" },
+                { id: "timetable", icon: "fas fa-calendar-alt", text: "Class Timetable" },
+                { id: "results", icon: "fas fa-chart-bar", text: "Academic Results" }
+            ],
+            faculty: [
+                { id: "dashboard", icon: "fas fa-home", text: "Dashboard" },
+                { id: "faculty-dashboard", icon: "fas fa-chalkboard-teacher", text: "Faculty Dashboard" },
+                { id: "attendance-management", icon: "fas fa-clipboard-check", text: "Attendance Management" },
+                { id: "grading-system", icon: "fas fa-graduation-cap", text: "Grading System" },
+                { id: "student-erp", icon: "fas fa-user-graduate", text: "Student ERP" },
+                { id: "teaching-schedule", icon: "fas fa-calendar", text: "Teaching Schedule" }
+            ],
+            employee: [
+                { id: "dashboard", icon: "fas fa-home", text: "Dashboard" },
+                { id: "employee-dashboard", icon: "fas fa-briefcase", text: "Employee Dashboard" }
+            ]
+        };
+
+        // DOM elements
+        let currentUser = null;
+        const loginPage = document.getElementById('login-page');
+        const erpSystem = document.getElementById('erp-system');
+        const loginForm = document.getElementById('login-form');
+        const userTypeSelect = document.getElementById('user-type');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const sidebarMenu = document.getElementById('sidebar-menu');
+        const dashboardTitle = document.getElementById('dashboard-title');
+        const dashboardWidgets = document.getElementById('dashboard-widgets');
+        const dashboardContent = document.getElementById('dashboard-content');
+        const currentUserName = document.getElementById('current-user-name');
+        const currentUserRole = document.getElementById('current-user-role');
+        const userAvatar = document.getElementById('user-avatar');
+        const headerAvatar = document.getElementById('header-avatar');
+        const logoutBtn = document.getElementById('logout-btn');
+        const notificationBtn = document.getElementById('notification-btn');
+        const messagesBtn = document.getElementById('messages-btn');
+        const forgotPasswordLink = document.getElementById('forgot-password-link');
+        const forgotPasswordModal = document.getElementById('forgot-password-modal');
+        const forgotPasswordForm = document.getElementById('forgot-password-form');
+        const cancelResetBtn = document.getElementById('cancel-reset');
+        const coursesTableBody = document.getElementById('courses-table-body');
+        const studentIdElement = document.getElementById('student-id');
+        const studentNameElement = document.getElementById('student-name');
+        const studentClassElement = document.getElementById('student-class');
+        const studentResidenceBadge = document.getElementById('student-residence-badge');
+        const facultyNameElement = document.getElementById('faculty-name');
+        const employeeNameElement = document.getElementById('employee-name');
+
+        // Forgot password functionality
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            forgotPasswordModal.style.display = 'flex';
+        });
+
+        // Close modal when clicking outside
+        forgotPasswordModal.addEventListener('click', function(e) {
+            if (e.target === forgotPasswordModal) {
+                forgotPasswordModal.style.display = 'none';
+                forgotPasswordForm.reset();
+            }
+        });
+
+        // Close modal when pressing Esc
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                forgotPasswordModal.style.display = 'none';
+                forgotPasswordForm.reset();
+            }
+        });
+
+        cancelResetBtn.addEventListener('click', function() {
+            forgotPasswordModal.style.display = 'none';
+            forgotPasswordForm.reset();
+        });
+
+        forgotPasswordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const userType = document.getElementById('reset-user-type').value;
+            const username = document.getElementById('reset-username').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (!userType || !username || !newPassword || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // Find user and update password
+            const userList = users[userType];
+            const userIndex = userList.findIndex(u => u.username === username);
+
+            if (userIndex !== -1) {
+                users[userType][userIndex].password = newPassword;
+                alert('Password reset successfully! You can now login with your new password.');
+                forgotPasswordModal.style.display = 'none';
+                forgotPasswordForm.reset();
+            } else {
+                alert('User not found. Please check your username and user type.');
+            }
+        });
+
+        // Login functionality
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const userType = userTypeSelect.value;
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+
+            if (!userType || !username || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const userList = users[userType];
+            const user = userList.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                currentUser = { ...user, type: userType };
+                loginUser();
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+
+        // Login user
+        function loginUser() {
+            loginPage.style.display = 'none';
+            erpSystem.style.display = 'grid';
+
+            currentUserName.textContent = currentUser.name;
+            currentUserRole.textContent = currentUser.role;
+            userAvatar.src = currentUser.avatar;
+            headerAvatar.src = currentUser.avatar;
+
+            dashboardTitle.textContent = ${currentUser.type.charAt(0).toUpperCase() + currentUser.type.slice(1)} Dashboard;
+
+            populateSidebarMenu();
+            populateDashboard();
+
+            if (currentUser.type === 'student') {
+                populateStudentSections();
+            } else if (currentUser.type === 'faculty') {
+                facultyNameElement.textContent = currentUser.name;
+                populateFacultySections();
+            } else if (currentUser.type === 'employee') {
+                employeeNameElement.textContent = currentUser.name;
+                populateEmployeeSections();
+            }
+        }
+
+        // Populate sidebar menu
+        function populateSidebarMenu() {
+            sidebarMenu.innerHTML = '';
+
+            const items = menuItems[currentUser.type];
+
+            items.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                if (item.id === 'dashboard') menuItem.classList.add('active');
+                menuItem.setAttribute('data-target', item.id);
+                menuItem.innerHTML = `
+                    <i class="${item.icon}"></i> ${item.text}
+                `;
+
+                menuItem.addEventListener('click', function() {
+                    document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+
+                    document.getElementById(item.id).classList.add('active');
+                });
+
+                sidebarMenu.appendChild(menuItem);
+            });
+        }
+
+        // Populate dashboard
+        function populateDashboard() {
+            dashboardWidgets.innerHTML = '';
+            dashboardContent.innerHTML = '';
+
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = today.toLocaleDateString('en-US', options);
+
+            if (currentUser.type === 'student') {
+                const studentWidgets = [
+                    { icon: 'fas fa-book', value: currentUser.courses.length, label: 'Current Courses', color: 'primary' },
+                    { icon: 'fas fa-calendar-check', value: '94%', label: 'Attendance Rate', color: 'accent' },
+                    { icon: 'fas fa-chart-line', value: '3.8', label: 'Current GPA', color: 'success' },
+                    { icon: 'fas fa-tasks', value: '4', label: 'Pending Assignments', color: 'warning' }
+                ];
+
+                studentWidgets.forEach(widget => {
+                    const widgetEl = document.createElement('div');
+                    widgetEl.className = 'widget';
+                    widgetEl.innerHTML = `
+                        <div class="widget-icon" style="background: #f0f8ff; color: #12545f;">
+                            <i class="${widget.icon}"></i>
+                        </div>
+                        <div class="widget-info">
+                            <h3>${widget.value}</h3>
+                            <p>${widget.label}</p>
+                        </div>
+                    `;
+                    dashboardWidgets.appendChild(widgetEl);
+                });
+
+                dashboardContent.innerHTML = `
+                    <div class="student-info-grid">
+                        <div class="info-card">
+                            <h3>Personal Information</h3>
+                            <div class="info-item">
+                                <span class="info-label">Student ID:</span>
+                                <span class="info-value">${currentUser.id}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Full Name:</span>
+                                <span class="info-value">${currentUser.name}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Grade/Class:</span>
+                                <span class="info-value">${currentUser.role.split(' - ')[1]}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Residence Status:</span>
+                                <span class="info-value">
+                                    <span class="residence-badge ${currentUser.residence === 'dayscholar' ? 'badge-dayscholar' : 'badge-hosteller'}">
+                                        ${currentUser.residence === 'dayscholar' ? 'Dayscholar' : 'Hosteller'}
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>Academic Summary</h3>
+                            <div class="info-item">
+                                <span class="info-label">Current Semester:</span>
+                                <span class="info-value">Spring 2023</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Courses Enrolled:</span>
+                                <span class="info-value">${currentUser.courses.length}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Overall GPA:</span>
+                                <span class="info-value">3.75</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Attendance:</span>
+                                <span class="info-value">94%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Today's Schedule <span style="font-size: 14px; color: #666; font-weight: normal;">- ${formattedDate}</span></h3>
+                        <table class="timetable">
+                            <tr>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Room</th>
+                                <th>Instructor</th>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">8:00 - 9:00</td>
+                                <td class="course-cell">Mathematics</td>
+                                <td>Room 204</td>
+                                <td>Dr. Krishna Rao</td>
+                            </tr>
+                            <tr>
+                                <td class="time-slot">9:00 - 10:00</td>
+                                <td class="course-cell">Physics</td>
+                                <td>Lab 3</td>
+                                <td>Prof. Priya Naidu</td>
+                            </tr>
+                        </table>
+                    </div>
+                `;
+            } else if (currentUser.type === 'faculty') {
+                const facultyWidgets = [
+                    { icon: 'fas fa-chalkboard-teacher', value: '4', label: 'Courses Teaching', color: 'primary' },
+                    { icon: 'fas fa-user-graduate', value: '120', label: 'Students', color: 'accent' },
+                    { icon: 'fas fa-calendar', value: '8', label: 'Upcoming Classes', color: 'success' },
+                    { icon: 'fas fa-clipboard-check', value: '24', label: 'Assignments to Grade', color: 'warning' }
+                ];
+
+                facultyWidgets.forEach(widget => {
+                    const widgetEl = document.createElement('div');
+                    widgetEl.className = 'widget';
+                    widgetEl.innerHTML = `
+                        <div class="widget-icon" style="background: #f0f8ff; color: #12545f;">
+                            <i class="${widget.icon}"></i>
+                        </div>
+                        <div class="widget-info">
+                            <h3>${widget.value}</h3>
+                            <p>${widget.label}</p>
+                        </div>
+                    `;
+                    dashboardWidgets.appendChild(widgetEl);
+                });
+
+                dashboardContent.innerHTML = `
+                    <div class="info-card">
+                        <h3>Welcome, ${currentUser.name}</h3>
+                        <p>This is your faculty dashboard where you can manage courses, view student progress, and more.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Recent Activities</h3>
+                        <ul>
+                            <li>Mathematics 101 - Assignment graded (45 submissions)</li>
+                            <li>Office hours scheduled for tomorrow at 2:00 PM</li>
+                            <li>Department meeting on Friday at 10:00 AM</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (currentUser.type === 'employee') {
+                const employeeWidgets = [
+                    { icon: 'fas fa-tasks', value: '12', label: 'Pending Tasks', color: 'primary' },
+                    { icon: 'fas fa-file-invoice', value: '45', label: 'Documents Processed', color: 'accent' },
+                    { icon: 'fas fa-calendar', value: '3', label: 'Upcoming Meetings', color: 'success' },
+                    { icon: 'fas fa-envelope', value: '18', label: 'Unread Messages', color: 'warning' }
+                ];
+
+                employeeWidgets.forEach(widget => {
+                    const widgetEl = document.createElement('div');
+                    widgetEl.className = 'widget';
+                    widgetEl.innerHTML = `
+                        <div class="widget-icon" style="background: #f0f8ff; color: #12545f;">
+                            <i class="${widget.icon}"></i>
+                        </div>
+                        <div class="widget-info">
+                            <h3>${widget.value}</h3>
+                            <p>${widget.label}</p>
+                        </div>
+                    `;
+                    dashboardWidgets.appendChild(widgetEl);
+                });
+
+                dashboardContent.innerHTML = `
+                    <div class="info-card">
+                        <h3>Welcome, ${currentUser.name}</h3>
+                        <p>This is your employee dashboard for administrative tasks.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Recent Activities</h3>
+                        <ul>
+                            <li>Processed 15 student registration forms</li>
+                            <li>Scheduled 3 faculty meetings for next week</li>
+                            <li>Updated library inventory records</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        // Populate student sections
+        function populateStudentSections() {
+            studentIdElement.textContent = currentUser.id;
+            studentNameElement.textContent = currentUser.name;
+            studentClassElement.textContent = currentUser.role.split(' - ')[1];
+            studentResidenceBadge.textContent = currentUser.residence === 'dayscholar' ? 'Dayscholar' : 'Hosteller';
+            studentResidenceBadge.className = residence-badge ${currentUser.residence === 'dayscholar' ? 'badge-dayscholar' : 'badge-hosteller'};
+
+            coursesTableBody.innerHTML = currentUser.courses.map(course => `
+                <tr>
+                    <td>${course.code}</td>
+                    <td>${course.name}</td>
+                    <td>${course.instructor}</td>
+                    <td>${course.credits}</td>
+                    <td class="grade-${course.grade.charAt(0)}">${course.grade}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Populate faculty sections
+        function populateFacultySections() {
+            // Faculty-specific content
+        }
+
+        // Populate employee sections
+        function populateEmployeeSections() {
+            // Employee-specific content
+        }
+
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            currentUser = null;
+            erpSystem.style.display = 'none';
+            loginPage.style.display = 'flex';
+            loginForm.reset();
+        });
+
+        // Notification and messages
+        notificationBtn.addEventListener('click', function() {
+            alert('You have 3 new notifications');
+        });
+
+        messagesBtn.addEventListener('click', function() {
+            alert('You have 5 unread messages');
+        });
+    </script>
+</body>
+</html>
