@@ -1,10 +1,11 @@
-import React from "react";
-import TodoList from "./TodoList";
+import React from 'react';
+import AttendanceApp from './components/AttendanceApp';
+import './App.css';
 
 function App() {
   return (
-    <div>
-      <TodoList />
+    <div className="App">
+      <AttendanceApp />
     </div>
   );
 }
